@@ -25,7 +25,10 @@ export default async function Gaps({ params }: { params: Promise<{ id: string }>
     <div>
       <SubjectNav id={id} name={subject.name} active="/gaps" />
       {tested.length === 0 ? <div className="card"><p className="muted">No quiz results yet. Take a diagnostic quiz from the Overview tab.</p></div> : <>
-        <div className="card"><b>Overall: {Math.round((100 * totalOk) / totalAns)}%</b> <span className="muted">({totalOk}/{totalAns} answers across {attempts.length} attempt(s)). Strong ≥ 80%, Moderate 50–79%, Weak &lt; 50%, computed from your submitted answers.</span></div>
+        <div className="grid two" style={{ gridTemplateColumns: '240px 1fr' }}>
+          <div className="card score-ring"><div><strong>{Math.round((100 * totalOk) / totalAns)}%</strong><span>Overall accuracy</span></div></div>
+          <div className="card"><span className="eyebrow">Performance summary</span><h3>{totalOk}/{totalAns} answers correct</h3><p className="muted">Across {attempts.length} attempt(s). Strong ≥ 80%, Moderate 50–79%, and Weak &lt; 50%.</p></div>
+        </div>
         {tested.map((tp) => {
           const s = stats.get(tp.id)!;
           return (

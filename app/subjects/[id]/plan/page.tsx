@@ -24,11 +24,11 @@ export default async function Plan({ params }: { params: Promise<{ id: string }>
       {!plan ? <div className="card"><p className="muted">No plan yet.</p></div> : <>
         <div className="card"><b>Progress: {done}/{all.length} tasks</b><div className="bar" style={{ marginTop: 8 }}><i className="strong" style={{ width: `${all.length ? (100 * done) / all.length : 0}%` }} /></div></div>
         {[...byDay.entries()].map(([day, ts]) => (
-          <div className="card" key={day}><h3>Day {day}</h3>
+          <div className="card" key={day}><div className="row" style={{ justifyContent: 'space-between' }}><h3>Day {day}</h3><span className="muted">{ts.filter((t: any) => t.done).length}/{ts.length} complete</span></div>
             {ts.map((t: any) => (
-              <div key={t.id} className="row" style={{ alignItems: 'flex-start', margin: '10px 0' }}>
+              <div key={t.id} className="activity-row">
                 <TaskCheck id={t.id} done={t.done} />
-                <div style={{ flex: 1, minWidth: 200 }}>
+                <div>
                   <b>{t.topic_name}</b> <span className="muted">· {t.minutes} min</span>
                   <p style={{ margin: '4px 0', whiteSpace: 'pre-wrap' }}>{t.activity}</p>
                   {t.source && <p className="muted" style={{ margin: 0 }}>Source: {t.source}</p>}

@@ -12,7 +12,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en"><body>
       <header className="nav">
         <Link href="/" className="brand">GapFinder AI</Link>
-        {user && <div className="row"><span className="muted">{user.email}</span><SignOut /></div>}
+        {user && <div className="nav-user"><span className="muted">{user.email}</span><SignOut /></div>}
       </header>
       <main className="wrap">{children}</main>
     </body></html>

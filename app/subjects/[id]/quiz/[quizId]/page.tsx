@@ -15,7 +15,7 @@ export default async function QuizPage({ params }: { params: Promise<{ id: strin
   if (quiz.status !== 'done') {
     // answers/explanations are NOT sent to the browser before submission
     return (
-      <div><p className="muted"><Link href={`/subjects/${id}`}>← Back to subject</Link></p><h1>Quiz</h1>
+      <div><p className="muted"><Link href={`/subjects/${id}`}>← Back to subject</Link></p><div className="page-heading"><div><span className="eyebrow">Knowledge check</span><h1>Diagnostic quiz</h1></div></div>
         <QuizRunner quizId={quizId} questions={questions.map((q: any) => ({ id: q.id, text: q.text, options: q.options.map((o: any) => o.text) }))} />
       </div>
     );

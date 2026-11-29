@@ -25,7 +25,9 @@ export default async function Dashboard() {
 
   return (
     <div>
-      <h1>Dashboard</h1>
+      <div className="page-heading">
+        <div><span className="eyebrow">Learning overview</span><h1>Good to see you.</h1></div>
+      </div>
       <div className="grid">
         <div className="card stat"><b>{subs.data?.length ?? 0}</b><span className="muted">Subjects</span></div>
         <div className="card stat"><b>{docs.count ?? 0}</b><span className="muted">Study materials</span></div>
@@ -33,18 +35,29 @@ export default async function Dashboard() {
         <div className="card stat"><b>{overall === null ? '—' : `${overall}%`}</b><span className="muted">Overall performance</span></div>
       </div>
 
-      <div className="card"><h3>Subjects</h3>
-        {(subs.data ?? []).length === 0 && <p className="muted">No subjects yet. Create one to start.</p>}
-        <ul>{(subs.data ?? []).map((s: any) => <li key={s.id}><Link href={`/subjects/${s.id}`}>{s.name}</Link></li>)}</ul>
+      <div className="card">
+        <h3>Your subjects</h3>
+        {(subs.data ?? []).length === 0 && <p className="muted">No subjects yet. Create one below to start.</p>}
+        <div className="subject-grid">
+          {(subs.data ?? []).map((s: any) => (
+            <Link key={s.id} href={`/subjects/${s.id}`} className="subject-card">
+              <strong>{s.name}</strong><span>Open workspace →</span>
+            </Link>
+          ))}
+        </div>
         <NewSubject />
       </div>
 
-      <div className="grid">
-        <div className="card"><h3>Weak topics</h3>
-          {weak.length === 0 ? <p className="muted">None yet. Take a quiz to find out.</p> : weak.map((t) => <p key={t.id}><span className="badge weak">{Math.round(t.acc * 100)}%</span> {t.name}</p>)}
+      <div className="grid two">
+        <div className="card"><h3>Needs attention</h3>
+          {weak.length === 0 ? <p className="muted">None yet. Take a quiz to find out.</p> : <div className="topic-list">{weak.map((t) => (
+            <div className="topic-list-item" key={t.id}><b>{t.name}</b><span className="badge weak">{Math.round(t.acc * 100)}%</span></div>
+          ))}</div>}
         </div>
         <div className="card"><h3>Strong topics</h3>
-          {strong.length === 0 ? <p className="muted">None yet.</p> : strong.map((t) => <p key={t.id}><span className="badge strong">{Math.round(t.acc * 100)}%</span> {t.name}</p>)}
+          {strong.length === 0 ? <p className="muted">None yet.</p> : <div className="topic-list">{strong.map((t) => (
+            <div className="topic-list-item" key={t.id}><b>{t.name}</b><span className="badge strong">{Math.round(t.acc * 100)}%</span></div>
+          ))}</div>}
         </div>
       </div>
 

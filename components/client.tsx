@@ -96,9 +96,13 @@ export function QuizRunner({ quizId, questions }: { quizId: string; questions: {
   const [i, setI] = useState(0), [ans, setAns] = useState<Record<string, number>>({}), [busy, setBusy] = useState(false), [err, setErr] = useState('');
   const q = questions[i], last = i === questions.length - 1, answered = Object.keys(ans).length;
   return (
-    <div className="card">
-      <p className="muted">Question {i + 1} of {questions.length} · {answered} answered</p>
-      <h3>{q.text}</h3>
+    <div className="card" style={{ maxWidth: 820, marginInline: 'auto' }}>
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <p className="muted" style={{ margin: 0 }}>Question {i + 1} of {questions.length}</p>
+        <span className="badge processing">{answered} answered</span>
+      </div>
+      <div className="bar" style={{ margin: '14px 0 20px' }}><i className="strong" style={{ width: `${((i + 1) / questions.length) * 100}%` }} /></div>
+      <h2 style={{ marginBottom: 18, fontSize: 21 }}>{q.text}</h2>
       {q.options.map((o, k) => (
         <button key={k} className={`opt ${ans[q.id] === k ? 'sel' : ''}`} onClick={() => setAns({ ...ans, [q.id]: k })}>{String.fromCharCode(65 + k)}. {o}</button>
       ))}

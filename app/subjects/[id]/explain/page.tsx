@@ -11,7 +11,7 @@ export default async function Explain({ params }: { params: Promise<{ id: string
   return (
     <div>
       <SubjectNav id={id} name={subject.name} active="/explain" />
-      <div className="card"><h3>Explain this topic</h3>
+      <div className="card" style={{ maxWidth: 900, marginInline: 'auto' }}><span className="eyebrow">Source-grounded answers</span><h2 style={{ marginBottom: 6 }}>Explain this topic</h2>
         <p className="muted">Answers come only from your uploaded notes, with citations. If they don’t cover it, you’ll be told.</p>
         <ExplainBox subjectId={id} />
       </div>
